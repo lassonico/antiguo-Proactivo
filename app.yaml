@@ -1,0 +1,8 @@
+kind: wasmer.io/App.v0
+name: proactivo
+package: php/php
+cli_args:
+  - -t
+  - .
+  - -S
+  - 0.0.0.0:8080
