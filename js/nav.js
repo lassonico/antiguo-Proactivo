@@ -7,16 +7,10 @@ const heroSub = document.querySelector('.subtitle-content');
 const img = document.querySelector('#amgen-prc');
 const heroEnlace = document.getElementById('boton-info');
 const barras = document.querySelectorAll('.nav__ham span');
-// const itemsMenu = document.querySelector('.nav__items');
-const contacto = document.getElementById('contacto');
-const nosotros = document.getElementById('nosotros');
-const testimonio = document.getElementById('testimonios');
-const servicios = document.getElementById('servicios');
 
 // *** MENÚ RESPONSIVO *** //
 
-ham.addEventListener('click', ()=>{
-    
+const toggleMenu = () => {
     menu.classList.toggle('activado');
     hero.classList.toggle('inactivo');
     heroSub.classList.toggle('inactivo');
@@ -24,47 +18,43 @@ ham.addEventListener('click', ()=>{
     img.classList.toggle('inactivo');
     ham.classList.toggle('rotate');
     barras.forEach(child =>{child.classList.toggle('animado')});
-})
+};
 
-contacto.addEventListener('click', ()=>{
-    menu.classList.toggle('activado');
-    hero.classList.toggle('inactivo');
-    heroSub.classList.toggle('inactivo');
-    heroEnlace.classList.toggle('inactivo');
-    img.classList.toggle('inactivo');
-    ham.classList.toggle('rotate');
-    barras.forEach(child =>{child.classList.toggle('animado')});
-})
+const closeMenu = () => {
+    if (!menu.classList.contains('activado')) return;
+    menu.classList.remove('activado');
+    hero.classList.remove('inactivo');
+    heroSub.classList.remove('inactivo');
+    heroEnlace.classList.remove('inactivo');
+    img.classList.remove('inactivo');
+    ham.classList.remove('rotate');
+    barras.forEach(child =>{child.classList.remove('animado')});
+};
 
-nosotros.addEventListener('click', ()=>{
-    menu.classList.toggle('activado');
-    hero.classList.toggle('inactivo');
-    heroSub.classList.toggle('inactivo');
-    heroEnlace.classList.toggle('inactivo');
-    img.classList.toggle('inactivo');
-    ham.classList.toggle('rotate');
-    barras.forEach(child =>{child.classList.toggle('animado')});
-})
+ham.addEventListener('click', toggleMenu);
 
-testimonio.addEventListener('click', ()=>{
-    menu.classList.toggle('activado');
-    hero.classList.toggle('inactivo');
-    heroSub.classList.toggle('inactivo');
-    heroEnlace.classList.toggle('inactivo');
-    img.classList.toggle('inactivo');
-    ham.classList.toggle('rotate');
-    barras.forEach(child =>{child.classList.toggle('animado')});
-})
+// *** NAVEGACIÓN SIN MOSTRAR EL HASH EN LA URL *** //
 
-servicios.addEventListener('click', ()=>{
-    menu.classList.toggle('activado');
-    hero.classList.toggle('inactivo');
-    heroSub.classList.toggle('inactivo');
-    heroEnlace.classList.toggle('inactivo');
-    img.classList.toggle('inactivo');
-    ham.classList.toggle('rotate');
-    barras.forEach(child =>{child.classList.toggle('animado')});
-})
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+        const hash = link.getAttribute('href');
+        if (!hash || hash === '#' || hash.length < 2) return;
+        const target = document.querySelector(hash);
+        if (!target) return;
+        e.preventDefault();
+        closeMenu();
+        target.scrollIntoView({ behavior: 'smooth' });
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+    });
+});
+
+// Si se llega desde otra página (ej: /#contact), se limpia el hash de la URL
+window.addEventListener('load', () => {
+    if (!window.location.hash) return;
+    const target = document.querySelector(window.location.hash);
+    if (target) target.scrollIntoView();
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+});
 
 // *** BOTON SCROLL TOP *** //  
 
