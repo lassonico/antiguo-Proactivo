@@ -1,5 +1,5 @@
 kind: wasmer.io/App.v0
-name: proactivo
+name: soyproactivo
 package: php/php
 cli_args:
   - -S
